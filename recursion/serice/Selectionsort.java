@@ -1,0 +1,35 @@
+package recursion.serice;
+import java.util.*;
+public class Selectionsort {
+    public static void main(String[] agrs) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = in.nextInt();
+
+        }
+        selection(arr, arr.length, 0, 0);
+        System.out.println(Arrays.toString(arr));
+    }
+
+    static void selection(int[] arr, int r, int c, int max) {
+        if (r == 0) {
+            return;
+        }
+            if (c < r) {
+
+                if (arr[c] > arr[max]) {
+                    selection(arr, r, c + 1, c);
+                } else {
+                    selection(arr, r, c + 1, max);
+                }
+            } else {
+                int temp = arr[max];
+                arr[max] = arr[r - 1];
+                arr[r - 1] = temp;
+                selection(arr, r - 1, 0, 0);
+            }
+        }
+    }
+
